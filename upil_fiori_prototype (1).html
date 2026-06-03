@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Utilities Products – UPIL</title>
+<style>
+/* ===== SAP Fiori Horizon Design Tokens ===== */
+:root {
+  --sap-shell-bg: #354A5F;
+  --sap-shell-text: #FFFFFF;
+  --sap-brand: #0070F2;
+  --sap-brand-hover: #0064D9;
+  --sap-highlight: #0070F2;
+  --sap-active: #004DA5;
+  --sap-bg: #F5F6F7;
+  --sap-bg-card: #FFFFFF;
+  --sap-bg-header: #FFFFFF;
+  --sap-bg-section: #F5F6F7;
+  --sap-border: #E5E5E5;
+  --sap-border-strong: #C4C4C4;
+  --sap-text: #1D2D3E;
+  --sap-text-secondary: #556B82;
+  --sap-text-placeholder: #8396A8;
+  --sap-success: #188918;
+  --sap-warning: #E76500;
+  --sap-error: #BB0000;
+  --sap-info: #0070F2;
+  --sap-neutral: #6B7B8D;
+  --sap-success-bg: #F1FDF1;
+  --sap-warning-bg: #FFF8E5;
+  --sap-error-bg: #FFEAEA;
+  --sap-info-bg: #E1F4FF;
+  --sap-radius: 8px;
+  --sap-radius-sm: 4px;
+  --sap-shadow-card: 0 2px 8px rgba(0,0,0,0.08);
+  --sap-shadow-elevated: 0 4px 16px rgba(0,0,0,0.12);
+  --sap-font: '72', '72 Brand', 'SAP-icons', Arial, Helvetica, sans-serif;
+  --sap-font-size: 14px;
+  --sap-font-size-sm: 12px;
+  --sap-font-size-lg: 16px;
+  --sap-font-size-xl: 20px;
+  --sap-font-size-xxl: 28px;
+  --sap-spacing-xs: 4px;
+  --sap-spacing-sm: 8px;
+  --sap-spacing-md: 16px;
+  --sap-spacing-lg: 24px;
+  --sap-spacing-xl: 32px;
+  --sap-spacing-xxl: 48px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+@font-face {
+  font-family: '72';
+  src: url('https://experience.sap.com/fiori-design-web/wp-content/uploads/sites/5/2019/01/72-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: '72';
+  src: url('https://experience.sap.com/fiori-design-web/wp-content/uploads/sites/5/2019/01/72-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+
+body {
+  font-family: var(--sap-font);
+  font-size: var(--sap-font-size);
+  color: var(--sap-text);
+  background: var(--sap-bg);
+  line-height: 1.5;
+}
+
+/* ===== Shell Bar ===== */
+.shell-bar {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  background: var(--sap-shell-bg);
+  color: var(--sap-shell-text);
+  padding: 0 var(--sap-spacing-lg);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.shell-logo {
+  width: 60px;
+  height: 28px;
+  margin-right: var(--sap-spacing-md);
+}
+.shell-logo svg { width: 100%; height: 100%; }
+.shell-title {
+  font-size: var(--sap-font-size-lg);
+  font-weight: 700;
+  flex: 1;
+}
+.shell-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sap-spacing-md);
+}
+.shell-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0070F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+.shell-icon {
+  cursor: pointer;
+  opacity: 0.8;
+  font-size: 16px;
+}
+.shell-icon:hover { opacity: 1; }
+
+/* ===== Page Container ===== */
+.page { display: none; min-height: calc(100vh - 44px); }
+.page.active { display: block; }
+
+/* ===== List Report ===== */
+.lr-header {
+  background: var(--sap-bg-header);
+  padding: var(--sap-spacing-lg) var(--sap-spacing-xl);
+  border-bottom: 1px solid var(--sap-border);
+}
+.lr-header h1 {
+  font-size: var(--sap-font-size-xxl);
+  font-weight: 700;
+  color: var(--sap-text);
+  margin-bottom: var(--sap-spacing-sm);
+}
+.lr-header .subtitle {
+  color: var(--sap-text-secondary);
+  font-size: var(--sap-font-size);
+}
+
+/* KPI Cards */
+.kpi-row {
+  display: flex;
+  gap: var(--sap-spacing-md);
+  padding: var(--sap-spacing-lg) var(--sap-spacing-xl);
+}
+.kpi-card {
+  background: var(--sap-bg-card);
+  border-radius: var(--sap-radius);
+  padding: var(--sap-spacing-md) var(--sap-spacing-lg);
+  box-shadow: var(--sap-shadow-card);
+  flex: 1;
+  min-width: 180px;
+}
+.kpi-card .kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--sap-brand);
+}
+.kpi-card .kpi-label {
+  font-size: var(--sap-font-size-sm);
+  color: var(--sap-text-secondary);
+  margin-top: 2px;
+}
+.kpi-card.warning .kpi-value { color: var(--sap-warning); }
+.kpi-card.success .kpi-value { color: var(--sap-success); }
+
+/* Filter Bar */
+.filter-bar {
+  background: var(--sap-bg-card);
+  padding: var(--sap-spacing-md) var(--sap-spacing-xl);
+  border-bottom: 1px solid var(--sap-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sap-spacing-md);
+  align-items: flex-end;
+}
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.filter-group label {
+  font-size: var(--sap-font-size-sm);
+  color: var(--sap-text-secondary);
+  font-weight: 700;
+}
+.filter-group select,
+.filter-group input {
+  height: 36px;
+  border: 1px solid var(--sap-border-strong);
+  border-radius: var(--sap-radius-sm);
+  padding: 0 var(--sap-spacing-sm);
+  font-family: var(--sap-font);
+  font-size: var(--sap-font-size);
+  color: var(--sap-text);
+  background: #fff;
+  min-width: 140px;
+}
+.filter-group select:focus,
+.filter-group input:focus {
+  outline: none;
+  border-color: var(--sap-brand);
+  box-shadow: 0 0 0 2px rgba(0,112,242,0.15);
+}
+
+/* Toolbar */
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sap-spacing-md) var(--sap-spacing-xl);
+}
+.table-toolbar .title {
+  font-size: var(--sap-font-size-lg);
+  font-weight: 700;
+}
+.table-toolbar .count {
+  font-weight: 400;
+  color: var(--sap-text-secondary);
+}
+.toolbar-actions {
+  display: flex;
+  gap: var(--sap-spacing-sm);
+}
+
+/* Buttons */
+.btn {
+  height: 36px;
+  padding: 0 var(--sap-spacing-md);
+  border-radius: var(--sap-radius-sm);
+  font-family: var(--sap-font);
+  font-size: var(--sap-font-size);
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+.btn-primary {
+  background: var(--sap-brand);
+  color: #fff;
+  border-color: var(--sap-brand);
+}
+.btn-primary:hover { background: var(--sap-brand-hover); }
+.btn-secondary {
+  background: transparent;
+  color: var(--sap-brand);
+  border-color: var(--sap-brand);
+}
+.btn-secondary:hover { background: var(--sap-info-bg); }
+.btn-ghost {
+  background: transparent;
+  color: var(--sap-text);
+  border-color: var(--sap-border-strong);
+}
+.btn-ghost:hover { background: var(--sap-bg); }
+.btn-negative {
+  background: transparent;
+  color: var(--sap-error);
+  border-color: var(--sap-error);
+}
+.btn-negative:hover { background: var(--sap-error-bg); }
+
+/* Table */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 var(--sap-spacing-xl);
+  width: calc(100% - 64px);
+}
+.data-table thead th {
+  text-align: left;
+  padding: var(--sap-spacing-sm) var(--sap-spacing-md);
+  font-size: var(--sap-font-size-sm);
+  font-weight: 700;
+  color: var(--sap-text-secondary);
+  border-bottom: 2px solid var(--sap-border);
+  background: var(--sap-bg-card);
+  position: sticky;
+  top: 44px;
+}
+.data-table tbody tr {
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.data-table tbody tr:hover { background: var(--sap-info-bg); }
+.data-table tbody td {
+  padding: var(--sap-spacing-sm) var(--sap-spacing-md);
+  border-bottom: 1px solid var(--sap-border);
+  font-size: var(--sap-font-size);
+}
+
+/* Status Badge */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: var(--sap-font-size-sm);
+  font-weight: 700;
+}
+.status-released { background: var(--sap-success-bg); color: var(--sap-success); }
+.status-draft { background: var(--sap-info-bg); color: var(--sap-info); }
+.status-review { background: var(--sap-warning-bg); color: var(--sap-warning); }
+.status-deprecated { background: #F5F5F5; color: var(--sap-neutral); }
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+.status-released .status-dot { background: var(--sap-success); }
+.status-draft .status-dot { background: var(--sap-info); }
+.status-review .status-dot { background: var(--sap-warning); }
+.status-deprecated .status-dot { background: var(--sap-neutral); }
+
+/* ===== Object Page ===== */
+.op-header {
+  background: var(--sap-bg-card);
+  padding: var(--sap-spacing-lg) var(--sap-spacing-xl);
+  border-bottom: 1px solid var(--sap-border);
+}
+.op-breadcrumb {
+  font-size: var(--sap-font-size-sm);
+  color: var(--sap-text-secondary);
+  margin-bottom: var(--sap-spacing-sm);
+}
+.op-breadcrumb a {
+  color: var(--sap-brand);
+  text-decoration: none;
+  cursor: pointer;
+}
+.op-breadcrumb a:hover { text-decoration: underline; }
+.op-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.op-title-block h1 {
+  font-size: var(--sap-font-size-xxl);
+  font-weight: 700;
+}
+.op-title-block .op-subtitle {
+  color: var(--sap-text-secondary);
+  font-size: var(--sap-font-size);
+  margin-top: 4px;
+}
+.op-header-attrs {
+  display: flex;
+  gap: var(--sap-spacing-xl);
+  margin-top: var(--sap-spacing-md);
+}
+.op-attr label {
+  font-size: var(--sap-font-size-sm);
+  color: var(--sap-text-secondary);
+  display: block;
+}
+.op-attr span {
+  font-size: var(--sap-font-size);
+  font-weight: 700;
+}
+.op-actions {
+  display: flex;
+  gap: var(--sap-spacing-sm);
+}
+
+/* Object Page Nav */
+.op-nav {
+  background: var(--sap-bg-card);
+  border-bottom: 1px solid var(--sap-border);
+  padding: 0 var(--sap-spacing-xl);
+  display: flex;
+  gap: 0;
+  position: sticky;
+  top: 44px;
+  z-index: 100;
+}
+.op-nav-item {
+  padding: var(--sap-spacing-md) var(--sap-spacing-lg);
+  font-size: var(--sap-font-size);
+  font-weight: 700;
+  color: var(--sap-text-secondary);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.15s;
+}
+.op-nav-item:hover { color: var(--sap-text); }
+.op-nav-item.active {
+  color: var(--sap-brand);
+  border-bottom-color: var(--sap-brand);
+}
+
+/* Object Page Sections */
+.op-content {
+  padding: var(--sap-spacing-lg) var(--sap-spacing-xl);
+}
+.op-section {
+  display: none;
+  background: var(--sap-bg-card);
+  border-radius: var(--sap-radius);
+  padding: var(--sap-spacing-lg);
+  margin-bottom: var(--sap-spacing-md);
+  box-shadow: var(--sap-shadow-card);
+}
+.op-section.active { display: block; }
+.op-section h2 {
+  font-size: var(--sap-font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--sap-spacing-md);
+  color: var(--sap-text);
+}
+
+/* Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sap-spacing-md) var(--sap-spacing-xl);
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.form-field label {
+  font-size: var(--sap-font-size-sm);
+  color: var(--sap-text-secondary);
+  font-weight: 700;
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  height: 36px;
+  border: 1px solid var(--sap-border-strong);
+  border-radius: var(--sap-radius-sm);
+  padding: 0 var(--sap-spacing-sm);
+  font-family: var(--sap-font);
+  font-size: var(--sap-font-size);
+  color: var(--sap-text);
+  background: #fff;
+}
+.form-field textarea {
+  height: 80px;
+  padding: var(--sap-spacing-sm);
+  resize: vertical;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--sap-brand);
+  box-shadow: 0 0 0 2px rgba(0,112,242,0.15);
+}
+.form-field .display-value {
+  font-size: var(--sap-font-size);
+  color: var(--sap-text);
+  padding: 8px 0;
+}
+
+/* Sub-table in sections */
+.section-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--sap-spacing-md);
+}
+.section-table th {
+  text-align: left;
+  padding: var(--sap-spacing-sm) var(--sap-spacing-md);
+  font-size: var(--sap-font-size-sm);
+  font-weight: 700;
+  color: var(--sap-text-secondary);
+  border-bottom: 1px solid var(--sap-border);
+}
+.section-table td {
+  padding: var(--sap-spacing-sm) var(--sap-spacing-md);
+  border-bottom: 1px solid var(--sap-border);
+  font-size: var(--sap-font-size);
+}
+
+/* ===== Create Dialog / Wizard ===== */
+.dialog-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+}
+.dialog-overlay.active { display: flex; }
+.dialog {
+  background: var(--sap-bg-card);
+  border-radius: var(--sap-radius);
+  box-shadow: var(--sap-shadow-elevated);
+  width: 680px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sap-spacing-lg);
+  border-bottom: 1px solid var(--sap-border);
+}
+.dialog-header h2 {
+  font-size: var(--sap-font-size-xl);
+  font-weight: 700;
+}
+.dialog-close {
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--sap-text-secondary);
+  background: none;
+  border: none;
+}
+.dialog-body { padding: var(--sap-spacing-lg); }
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sap-spacing-sm);
+  padding: var(--sap-spacing-md) var(--sap-spacing-lg);
+  border-top: 1px solid var(--sap-border);
+}
+
+/* Wizard Steps */
+.wizard-steps {
+  display: flex;
+  gap: 0;
+  margin-bottom: var(--sap-spacing-lg);
+  padding: 0 var(--sap-spacing-lg);
+}
+.wizard-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  padding-top: 28px;
+}
+.wizard-step::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--sap-border);
+}
+.wizard-step:first-child::before { left: 50%; }
+.wizard-step:last-child::before { right: 50%; }
+.wizard-step .step-dot {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sap-border-strong);
+  border: 2px solid #fff;
+  z-index: 1;
+}
+.wizard-step.active .step-dot,
+.wizard-step.done .step-dot {
+  background: var(--sap-brand);
+}
+.wizard-step .step-label {
+  font-size: var(--sap-font-size-sm);
+  color: var(--sap-text-secondary);
+}
+.wizard-step.active .step-label { color: var(--sap-brand); font-weight: 700; }
+.wizard-step.done .step-label { color: var(--sap-success); }
+
+.wizard-panel { display: none; }
+.wizard-panel.active { display: block; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #1D2D3E;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: var(--sap-radius);
+  font-size: var(--sap-font-size);
+  font-weight: 700;
+  box-shadow: var(--sap-shadow-elevated);
+  z-index: 3000;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Message Strip */
+.msg-strip {
+  padding: var(--sap-spacing-sm) var(--sap-spacing-md);
+  border-radius: var(--sap-radius-sm);
+  font-size: var(--sap-font-size-sm);
+  margin-bottom: var(--sap-spacing-md);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.msg-strip-info { background: var(--sap-info-bg); color: var(--sap-info); border: 1px solid #B3D9FF; }
+.msg-strip-success { background: var(--sap-success-bg); color: var(--sap-success); border: 1px solid #B3E6B3; }
+
+/* Draft indicator */
+.draft-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--sap-font-size-sm);
+  color: var(--sap-text-secondary);
+  padding: 4px 8px;
+  background: var(--sap-info-bg);
+  border-radius: var(--sap-radius-sm);
+}
+.draft-indicator .pulse {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--sap-brand);
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .kpi-row { flex-wrap: wrap; }
+  .op-header-attrs { flex-wrap: wrap; gap: var(--sap-spacing-md); }
+  .filter-bar { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Shell Bar ===== -->
+<div class="shell-bar">
+  <div class="shell-logo">
+    <svg viewBox="0 0 92 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="92" height="46" rx="4" fill="#fff"/>
+      <text x="12" y="33" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#0070F2">SAP</text>
+    </svg>
+  </div>
+  <div class="shell-title">Manage Utilities Products</div>
+  <div class="shell-actions">
+    <span class="shell-icon" title="Notifications">&#128276;</span>
+    <div class="shell-avatar">JD</div>
+  </div>
+</div>
+
+<!-- ===== PAGE: List Report ===== -->
+<div class="page active" id="page-list">
+  <div class="lr-header">
+    <h1>Utilities Products</h1>
+    <div class="subtitle">Manage utility product catalog for UPIL (IS-U-BI-PI)</div>
+  </div>
+
+  <!-- KPI Row -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-value">47</div>
+      <div class="kpi-label">Active Products</div>
+    </div>
+    <div class="kpi-card success">
+      <div class="kpi-value">5</div>
+      <div class="kpi-label">Releasing in 30 days</div>
+    </div>
+    <div class="kpi-card warning">
+      <div class="kpi-value">3</div>
+      <div class="kpi-label">Expiring Guarantees</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">12</div>
+      <div class="kpi-label">Drafts</div>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label>Status</label>
+      <select id="filter-status">
+        <option value="">All</option>
+        <option value="Released">Released</option>
+        <option value="Draft">Draft</option>
+        <option value="In Review">In Review</option>
+        <option value="Deprecated">Deprecated</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Category</label>
+      <select id="filter-category">
+        <option value="">All</option>
+        <option value="Electricity">Electricity</option>
+        <option value="Gas">Gas</option>
+        <option value="Water">Water</option>
+        <option value="District Heating">District Heating</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Region</label>
+      <select id="filter-region">
+        <option value="">All</option>
+        <option value="Germany">Germany</option>
+        <option value="USA">USA</option>
+        <option value="Australia">Australia</option>
+        <option value="Brazil">Brazil</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Search</label>
+      <input type="text" id="filter-search" placeholder="Product name or ID...">
+    </div>
+    <div class="filter-group" style="justify-content:flex-end;">
+      <label>&nbsp;</label>
+      <button class="btn btn-secondary" onclick="applyFilters()">Go</button>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="table-toolbar">
+    <div>
+      <span class="title">Products</span>
+      <span class="count" id="table-count">(8)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn btn-primary" onclick="openCreateDialog()">+ Create</button>
+      <button class="btn btn-ghost">Export</button>
+      <button class="btn btn-ghost">Settings</button>
+    </div>
+  </div>
+
+  <!-- Data Table -->
+  <table class="data-table" id="product-table">
+    <thead>
+      <tr>
+        <th>Product ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Valid From</th>
+        <th>Valid To</th>
+        <th>Region</th>
+        <th>Price Guarantee</th>
+        <th>Changed On</th>
+      </tr>
+    </thead>
+    <tbody id="product-tbody">
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== PAGE: Object Page (Display/Edit) ===== -->
+<div class="page" id="page-object">
+  <div class="op-header">
+    <div class="op-breadcrumb">
+      <a onclick="showPage('page-list')">Utilities Products</a> / <span id="op-crumb-name">Green Power Basic</span>
+    </div>
+    <div class="op-header-content">
+      <div class="op-title-block">
+        <h1 id="op-title">Green Power Basic</h1>
+        <div class="op-subtitle" id="op-subtitle">UP-001 | Electricity</div>
+        <div class="op-header-attrs">
+          <div class="op-attr">
+            <label>Status</label>
+            <span id="op-status"><span class="status status-released"><span class="status-dot"></span> Released</span></span>
+          </div>
+          <div class="op-attr">
+            <label>Valid From</label>
+            <span id="op-valid-from">01.01.2025</span>
+          </div>
+          <div class="op-attr">
+            <label>Valid To</label>
+            <span id="op-valid-to">31.12.2026</span>
+          </div>
+          <div class="op-attr">
+            <label>Version</label>
+            <span id="op-version">1.0</span>
+          </div>
+          <div class="op-attr">
+            <label>Last Changed</label>
+            <span id="op-changed">15.05.2026 by J. Doe</span>
+          </div>
+        </div>
+      </div>
+      <div class="op-actions">
+        <button class="btn btn-primary" id="btn-edit" onclick="toggleEdit()">Edit</button>
+        <button class="btn btn-secondary" onclick="copyProduct()">Copy</button>
+        <button class="btn btn-ghost" id="btn-deprecate" onclick="deprecateProduct()">Deprecate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section Nav -->
+  <div class="op-nav">
+    <div class="op-nav-item active" data-section="sec-basics" onclick="showSection(this)">Basics</div>
+    <div class="op-nav-item" data-section="sec-pricing" onclick="showSection(this)">Pricing &amp; Guarantees</div>
+    <div class="op-nav-item" data-section="sec-applicability" onclick="showSection(this)">Applicability</div>
+    <div class="op-nav-item" data-section="sec-composition" onclick="showSection(this)">Composition</div>
+    <div class="op-nav-item" data-section="sec-documents" onclick="showSection(this)">Documents</div>
+    <div class="op-nav-item" data-section="sec-history" onclick="showSection(this)">Change History</div>
+  </div>
+
+  <!-- Sections -->
+  <div class="op-content">
+    <!-- Basics -->
+    <div class="op-section active" id="sec-basics">
+      <h2>Basic Information</h2>
+      <div class="form-grid" id="basics-form">
+        <div class="form-field">
+          <label>Product ID</label>
+          <div class="display-value" id="fld-id">UP-001</div>
+        </div>
+        <div class="form-field">
+          <label>Product Name</label>
+          <div class="display-value" id="fld-name">Green Power Basic</div>
+        </div>
+        <div class="form-field">
+          <label>Category</label>
+          <div class="display-value" id="fld-category">Electricity</div>
+        </div>
+        <div class="form-field">
+          <label>Short Description</label>
+          <div class="display-value" id="fld-desc">100% renewable electricity tariff for residential customers</div>
+        </div>
+        <div class="form-field">
+          <label>Market / Region</label>
+          <div class="display-value" id="fld-region">Germany</div>
+        </div>
+        <div class="form-field">
+          <label>Sales Organization</label>
+          <div class="display-value" id="fld-salesorg">DE01</div>
+        </div>
+        <div class="form-field">
+          <label>Valid From</label>
+          <div class="display-value" id="fld-from">01.01.2025</div>
+        </div>
+        <div class="form-field">
+          <label>Valid To</label>
+          <div class="display-value" id="fld-to">31.12.2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="op-section" id="sec-pricing">
+      <h2>Pricing &amp; Guarantees</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Price Model</label>
+          <div class="display-value">Time-of-Use Tariff</div>
+        </div>
+        <div class="form-field">
+          <label>Currency</label>
+          <div class="display-value">EUR</div>
+        </div>
+        <div class="form-field">
+          <label>Base Rate</label>
+          <div class="display-value">9.90 EUR/month</div>
+        </div>
+        <div class="form-field">
+          <label>Energy Rate</label>
+          <div class="display-value">0.2850 EUR/kWh</div>
+        </div>
+        <div class="form-field">
+          <label>Price Guarantee</label>
+          <div class="display-value"><span class="status status-released"><span class="status-dot"></span> Active</span></div>
+        </div>
+        <div class="form-field">
+          <label>Guarantee Duration</label>
+          <div class="display-value">12 months from contract start</div>
+        </div>
+        <div class="form-field">
+          <label>Guarantee Conditions</label>
+          <div class="display-value">Excludes taxes and regulatory surcharges</div>
+        </div>
+        <div class="form-field">
+          <label>Tariff Reference</label>
+          <div class="display-value">TAR-DE-RES-2025-01</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Applicability -->
+    <div class="op-section" id="sec-applicability">
+      <h2>Applicability</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Service Category</label>
+          <div class="display-value">Electricity Supply</div>
+        </div>
+        <div class="form-field">
+          <label>Customer Segment</label>
+          <div class="display-value">Residential</div>
+        </div>
+        <div class="form-field">
+          <label>Premise Types</label>
+          <div class="display-value">Single-family, Multi-family</div>
+        </div>
+        <div class="form-field">
+          <label>Connection Voltage</label>
+          <div class="display-value">Low voltage (230V/400V)</div>
+        </div>
+        <div class="form-field">
+          <label>Max. Annual Consumption</label>
+          <div class="display-value">10,000 kWh</div>
+        </div>
+        <div class="form-field">
+          <label>Eligible Regions</label>
+          <div class="display-value">All DE grid areas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Composition -->
+    <div class="op-section" id="sec-composition">
+      <h2>Product Set Composition</h2>
+      <div class="msg-strip msg-strip-info">This product is part of <strong>&nbsp;PS-001 Green Living Set</strong>. The set bundles electricity and optional add-ons.</div>
+      <table class="section-table">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Type</th>
+            <th>Mandatory</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Green Power Basic</td>
+            <td>Core</td>
+            <td>Yes</td>
+            <td>Base electricity supply</td>
+          </tr>
+          <tr>
+            <td>Smart Meter Service</td>
+            <td>Add-on</td>
+            <td>No</td>
+            <td>Digital metering with real-time consumption data</td>
+          </tr>
+          <tr>
+            <td>Carbon Offset</td>
+            <td>Add-on</td>
+            <td>No</td>
+            <td>Verified carbon offset certificates</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Documents -->
+    <div class="op-section" id="sec-documents">
+      <h2>Documents &amp; Attachments</h2>
+      <table class="section-table">
+        <thead>
+          <tr>
+            <th>Document</th>
+            <th>Type</th>
+            <th>Uploaded</th>
+            <th>Size</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--sap-brand); cursor:pointer;">Product_Spec_GreenPower_v1.pdf</td>
+            <td>Specification</td>
+            <td>10.04.2025</td>
+            <td>245 KB</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sap-brand); cursor:pointer;">Terms_Conditions_DE.pdf</td>
+            <td>Legal</td>
+            <td>10.04.2025</td>
+            <td>128 KB</td>
+          </tr>
+          <tr>
+            <td style="color:var(--sap-brand); cursor:pointer;">Marketing_Flyer_A4.pdf</td>
+            <td>Marketing</td>
+            <td>12.04.2025</td>
+            <td>1.2 MB</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Change History -->
+    <div class="op-section" id="sec-history">
+      <h2>Change History</h2>
+      <table class="section-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>User</th>
+            <th>Field</th>
+            <th>Old Value</th>
+            <th>New Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>15.05.2026</td>
+            <td>J. Doe</td>
+            <td>Energy Rate</td>
+            <td>0.2790 EUR/kWh</td>
+            <td>0.2850 EUR/kWh</td>
+          </tr>
+          <tr>
+            <td>01.03.2026</td>
+            <td>M. Schmidt</td>
+            <td>Status</td>
+            <td>In Review</td>
+            <td>Released</td>
+          </tr>
+          <tr>
+            <td>15.02.2026</td>
+            <td>J. Doe</td>
+            <td>Status</td>
+            <td>Draft</td>
+            <td>In Review</td>
+          </tr>
+          <tr>
+            <td>10.01.2025</td>
+            <td>J. Doe</td>
+            <td>-</td>
+            <td>-</td>
+            <td>Product created</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CREATE DIALOG (Wizard) ===== -->
+<div class="dialog-overlay" id="create-dialog">
+  <div class="dialog">
+    <div class="dialog-header">
+      <h2>Create Utility Product</h2>
+      <button class="dialog-close" onclick="closeCreateDialog()">&times;</button>
+    </div>
+
+    <!-- Wizard Steps Indicator -->
+    <div class="wizard-steps">
+      <div class="wizard-step active" id="ws-1"><div class="step-dot"></div><div class="step-label">Basics</div></div>
+      <div class="wizard-step" id="ws-2"><div class="step-dot"></div><div class="step-label">Commercials</div></div>
+      <div class="wizard-step" id="ws-3"><div class="step-dot"></div><div class="step-label">Applicability</div></div>
+      <div class="wizard-step" id="ws-4"><div class="step-dot"></div><div class="step-label">Composition</div></div>
+      <div class="wizard-step" id="ws-5"><div class="step-dot"></div><div class="step-label">Review</div></div>
+    </div>
+
+    <div class="dialog-body">
+      <!-- Step 1: Basics -->
+      <div class="wizard-panel active" id="wp-1">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Product Name *</label>
+            <input type="text" id="create-name" placeholder="e.g. Solar Comfort Plan">
+          </div>
+          <div class="form-field">
+            <label>Category *</label>
+            <select id="create-category">
+              <option value="">Select...</option>
+              <option value="Electricity">Electricity</option>
+              <option value="Gas">Gas</option>
+              <option value="Water">Water</option>
+              <option value="District Heating">District Heating</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Short Description</label>
+            <textarea id="create-desc" placeholder="Brief product description..."></textarea>
+          </div>
+          <div class="form-field">
+            <label>Market / Region *</label>
+            <select id="create-region">
+              <option value="">Select...</option>
+              <option value="Germany">Germany</option>
+              <option value="USA">USA</option>
+              <option value="Australia">Australia</option>
+              <option value="Brazil">Brazil</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Valid From *</label>
+            <input type="date" id="create-from">
+          </div>
+          <div class="form-field">
+            <label>Valid To *</label>
+            <input type="date" id="create-to">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Commercials -->
+      <div class="wizard-panel" id="wp-2">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Price Model *</label>
+            <select>
+              <option value="">Select...</option>
+              <option>Flat Rate</option>
+              <option>Time-of-Use Tariff</option>
+              <option>Dynamic Pricing</option>
+              <option>Tiered Volume</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Currency *</label>
+            <select>
+              <option>EUR</option>
+              <option>USD</option>
+              <option>AUD</option>
+              <option>BRL</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Base Rate (monthly)</label>
+            <input type="text" placeholder="e.g. 9.90">
+          </div>
+          <div class="form-field">
+            <label>Energy Rate (per kWh/m3)</label>
+            <input type="text" placeholder="e.g. 0.2850">
+          </div>
+          <div class="form-field">
+            <label>Price Guarantee</label>
+            <select id="create-guarantee">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Guarantee Duration (months)</label>
+            <input type="text" placeholder="e.g. 12">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Applicability -->
+      <div class="wizard-panel" id="wp-3">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Service Category *</label>
+            <select>
+              <option value="">Select...</option>
+              <option>Electricity Supply</option>
+              <option>Gas Supply</option>
+              <option>Water Supply</option>
+              <option>Heating Supply</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Customer Segment *</label>
+            <select>
+              <option value="">Select...</option>
+              <option>Residential</option>
+              <option>Small Business</option>
+              <option>Industrial</option>
+              <option>Public Sector</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Premise Types</label>
+            <input type="text" placeholder="e.g. Single-family, Multi-family">
+          </div>
+          <div class="form-field">
+            <label>Connection Type</label>
+            <input type="text" placeholder="e.g. Low voltage (230V/400V)">
+          </div>
+          <div class="form-field">
+            <label>Max. Annual Consumption</label>
+            <input type="text" placeholder="e.g. 10000 kWh">
+          </div>
+          <div class="form-field">
+            <label>Eligible Grid Areas</label>
+            <input type="text" placeholder="e.g. All DE grid areas">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Composition -->
+      <div class="wizard-panel" id="wp-4">
+        <div class="msg-strip msg-strip-info">Optionally assign this product to a Product Set and define bundle components.</div>
+        <div class="form-grid" style="margin-top:16px;">
+          <div class="form-field">
+            <label>Product Set</label>
+            <select>
+              <option value="">None (standalone product)</option>
+              <option>PS-001 Green Living Set</option>
+              <option>PS-002 Business Energy Set</option>
+              <option>PS-003 Water Comfort Set</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Role in Set</label>
+            <select>
+              <option>Core</option>
+              <option>Add-on</option>
+              <option>Optional</option>
+            </select>
+          </div>
+        </div>
+        <h3 style="margin-top:24px; font-size:14px; font-weight:700; color:var(--sap-text-secondary);">Add-on Components</h3>
+        <table class="section-table" style="margin-top:8px;">
+          <thead>
+            <tr><th>Component</th><th>Type</th><th>Mandatory</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><input type="text" placeholder="Component name..." style="border:1px solid var(--sap-border-strong);border-radius:4px;padding:4px 8px;width:100%;"></td><td><select style="border:1px solid var(--sap-border-strong);border-radius:4px;padding:4px 8px;"><option>Add-on</option><option>Optional</option></select></td><td><select style="border:1px solid var(--sap-border-strong);border-radius:4px;padding:4px 8px;"><option>No</option><option>Yes</option></select></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Step 5: Review -->
+      <div class="wizard-panel" id="wp-5">
+        <div class="msg-strip msg-strip-success">All required fields are complete. Review your entries before saving.</div>
+        <div id="review-summary" style="margin-top:16px;">
+          <div class="form-grid">
+            <div class="form-field"><label>Product Name</label><div class="display-value" id="rev-name">-</div></div>
+            <div class="form-field"><label>Category</label><div class="display-value" id="rev-category">-</div></div>
+            <div class="form-field"><label>Region</label><div class="display-value" id="rev-region">-</div></div>
+            <div class="form-field"><label>Validity</label><div class="display-value" id="rev-validity">-</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-footer">
+      <button class="btn btn-ghost" id="wizard-back" onclick="wizardBack()" style="display:none;">Back</button>
+      <div style="flex:1;"></div>
+      <span class="draft-indicator" id="draft-ind" style="display:none;"><span class="pulse"></span> Draft saved</span>
+      <button class="btn btn-ghost" onclick="closeCreateDialog()">Cancel</button>
+      <button class="btn btn-secondary" id="wizard-save-draft" onclick="saveDraft()">Save as Draft</button>
+      <button class="btn btn-primary" id="wizard-next" onclick="wizardNext()">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== Sample Data =====
+const products = [
+  { id: 'UP-001', name: 'Green Power Basic', category: 'Electricity', status: 'Released', from: '01.01.2025', to: '31.12.2026', region: 'Germany', guarantee: 'Yes', changed: '15.05.2026' },
+  { id: 'UP-002', name: 'Natural Gas Comfort', category: 'Gas', status: 'Released', from: '01.03.2025', to: '28.02.2027', region: 'Germany', guarantee: 'Yes', changed: '10.04.2026' },
+  { id: 'UP-003', name: 'Solar Smart Plus', category: 'Electricity', status: 'Draft', from: '01.07.2026', to: '30.06.2028', region: 'Germany', guarantee: 'No', changed: '18.05.2026' },
+  { id: 'UP-004', name: 'Water Essential', category: 'Water', status: 'Released', from: '01.01.2025', to: '31.12.2025', region: 'Australia', guarantee: 'No', changed: '02.01.2026' },
+  { id: 'UP-005', name: 'PowerFlex Industrial', category: 'Electricity', status: 'In Review', from: '01.09.2026', to: '31.08.2028', region: 'USA', guarantee: 'Yes', changed: '19.05.2026' },
+  { id: 'UP-006', name: 'EcoHeat Premium', category: 'District Heating', status: 'Released', from: '01.10.2025', to: '30.09.2027', region: 'Germany', guarantee: 'Yes', changed: '28.03.2026' },
+  { id: 'UP-007', name: 'City Gas Basic', category: 'Gas', status: 'Deprecated', from: '01.01.2023', to: '31.12.2024', region: 'Brazil', guarantee: 'No', changed: '01.01.2025' },
+  { id: 'UP-008', name: 'Green Power Premium', category: 'Electricity', status: 'In Review', from: '01.01.2026', to: '31.12.2027', region: 'Germany', guarantee: 'Yes', changed: '17.05.2026' },
+];
+
+function getStatusClass(status) {
+  switch(status) {
+    case 'Released': return 'status-released';
+    case 'Draft': return 'status-draft';
+    case 'In Review': return 'status-review';
+    case 'Deprecated': return 'status-deprecated';
+    default: return '';
+  }
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById('product-tbody');
+  tbody.innerHTML = '';
+  data.forEach(p => {
+    const tr = document.createElement('tr');
+    tr.onclick = () => openProduct(p);
+    tr.innerHTML = `
+      <td style="font-weight:700;color:var(--sap-brand);">${p.id}</td>
+      <td>${p.name}</td>
+      <td>${p.category}</td>
+      <td><span class="status ${getStatusClass(p.status)}"><span class="status-dot"></span> ${p.status}</span></td>
+      <td>${p.from}</td>
+      <td>${p.to}</td>
+      <td>${p.region}</td>
+      <td>${p.guarantee}</td>
+      <td>${p.changed}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('table-count').textContent = `(${data.length})`;
+}
+
+function applyFilters() {
+  const status = document.getElementById('filter-status').value;
+  const category = document.getElementById('filter-category').value;
+  const region = document.getElementById('filter-region').value;
+  const search = document.getElementById('filter-search').value.toLowerCase();
+  let filtered = products.filter(p => {
+    if (status && p.status !== status) return false;
+    if (category && p.category !== category) return false;
+    if (region && p.region !== region) return false;
+    if (search && !p.name.toLowerCase().includes(search) && !p.id.toLowerCase().includes(search)) return false;
+    return true;
+  });
+  renderTable(filtered);
+}
+
+// ===== Page Navigation =====
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  // Update shell title
+  const titles = { 'page-list': 'Manage Utilities Products', 'page-object': 'Utility Product' };
+  document.querySelector('.shell-title').textContent = titles[pageId] || 'Manage Utilities Products';
+}
+
+// ===== Object Page =====
+function openProduct(p) {
+  document.getElementById('op-crumb-name').textContent = p.name;
+  document.getElementById('op-title').textContent = p.name;
+  document.getElementById('op-subtitle').textContent = `${p.id} | ${p.category}`;
+  document.getElementById('op-valid-from').textContent = p.from;
+  document.getElementById('op-valid-to').textContent = p.to;
+  document.getElementById('op-status').innerHTML = `<span class="status ${getStatusClass(p.status)}"><span class="status-dot"></span> ${p.status}</span>`;
+  document.getElementById('fld-id').textContent = p.id;
+  document.getElementById('fld-name').textContent = p.name;
+  document.getElementById('fld-category').textContent = p.category;
+  document.getElementById('fld-region').textContent = p.region;
+  document.getElementById('fld-from').textContent = p.from;
+  document.getElementById('fld-to').textContent = p.to;
+  // Reset nav
+  document.querySelectorAll('.op-nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelector('.op-nav-item').classList.add('active');
+  document.querySelectorAll('.op-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-basics').classList.add('active');
+  showPage('page-object');
+}
+
+function showSection(el) {
+  document.querySelectorAll('.op-nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.op-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(el.dataset.section).classList.add('active');
+}
+
+let editMode = false;
+function toggleEdit() {
+  editMode = !editMode;
+  const btn = document.getElementById('btn-edit');
+  if (editMode) {
+    btn.textContent = 'Save';
+    btn.classList.remove('btn-primary');
+    btn.classList.add('btn-primary');
+    showToast('Editing enabled – draft will be auto-saved');
+  } else {
+    btn.textContent = 'Edit';
+    showToast('Changes saved successfully');
+  }
+}
+
+function copyProduct() { showToast('Product copied as new draft (UP-009)'); }
+function deprecateProduct() { showToast('Product marked as Deprecated'); }
+
+// ===== Create Dialog / Wizard =====
+let currentStep = 1;
+const totalSteps = 5;
+
+function openCreateDialog() {
+  currentStep = 1;
+  updateWizard();
+  document.getElementById('create-dialog').classList.add('active');
+}
+function closeCreateDialog() {
+  document.getElementById('create-dialog').classList.remove('active');
+}
+
+function updateWizard() {
+  for (let i = 1; i <= totalSteps; i++) {
+    const ws = document.getElementById(`ws-${i}`);
+    const wp = document.getElementById(`wp-${i}`);
+    ws.classList.remove('active', 'done');
+    wp.classList.remove('active');
+    if (i < currentStep) ws.classList.add('done');
+    if (i === currentStep) { ws.classList.add('active'); wp.classList.add('active'); }
+  }
+  document.getElementById('wizard-back').style.display = currentStep > 1 ? 'inline-flex' : 'none';
+  document.getElementById('wizard-next').textContent = currentStep === totalSteps ? 'Create Product' : 'Next';
+  document.getElementById('wizard-save-draft').style.display = currentStep < totalSteps ? 'inline-flex' : 'none';
+
+  // Populate review
+  if (currentStep === totalSteps) {
+    document.getElementById('rev-name').textContent = document.getElementById('create-name').value || '-';
+    document.getElementById('rev-category').textContent = document.getElementById('create-category').value || '-';
+    document.getElementById('rev-region').textContent = document.getElementById('create-region').value || '-';
+    const from = document.getElementById('create-from').value;
+    const to = document.getElementById('create-to').value;
+    document.getElementById('rev-validity').textContent = (from && to) ? `${from} – ${to}` : '-';
+  }
+}
+
+function wizardNext() {
+  if (currentStep < totalSteps) {
+    currentStep++;
+    updateWizard();
+  } else {
+    // Create
+    closeCreateDialog();
+    showToast('Utility Product created as Draft (UP-009)');
+    products.push({ id: 'UP-009', name: document.getElementById('create-name').value || 'New Product', category: document.getElementById('create-category').value || 'Electricity', status: 'Draft', from: document.getElementById('create-from').value || '01.06.2026', to: document.getElementById('create-to').value || '31.05.2028', region: document.getElementById('create-region').value || 'Germany', guarantee: 'No', changed: '20.05.2026' });
+    renderTable(products);
+  }
+}
+
+function wizardBack() {
+  if (currentStep > 1) {
+    currentStep--;
+    updateWizard();
+  }
+}
+
+function saveDraft() {
+  document.getElementById('draft-ind').style.display = 'inline-flex';
+  showToast('Draft saved');
+  setTimeout(() => { document.getElementById('draft-ind').style.display = 'none'; }, 3000);
+}
+
+// ===== Toast =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===== Init =====
+renderTable(products);
+</script>
+</body>
+</html>
